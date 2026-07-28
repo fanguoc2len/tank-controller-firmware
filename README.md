@@ -4,8 +4,7 @@ Embedded-style firmware project for an automatic water tank controller. The code
 is written in portable C, split into firmware modules, and runnable on a host
 PC without a development board.
 
-This is a strong internship portfolio project because it shows the parts teams
-actually care about in embedded work:
+The project demonstrates core practices used in embedded firmware:
 
 - deterministic control logic with a clear finite-state machine
 - driver abstraction through a tiny HAL layer
@@ -33,8 +32,8 @@ make test
 make run
 ```
 
-If you turn this folder into its own GitHub repository, the included
-`.github/workflows/ci.yml` will run the build and tests automatically.
+The included `.github/workflows/ci.yml` runs the build and tests automatically
+for pushes and pull requests.
 
 ## Project Layout
 
@@ -57,15 +56,12 @@ tests/
   test_controller.c
 ```
 
-## Interview Talking Points
+## Design Rationale
 
-- Explain why the firmware uses hysteresis: it prevents relay chatter around
-  the fill threshold.
-- Explain why dry-run is latched: pumps should not oscillate on bad input.
-- Show how the same controller can run on STM32, ESP32, or AVR by swapping only
-  the HAL callbacks.
-- Point out that host simulation lets you validate firmware logic before lab
-  hardware is ready.
+- Hysteresis prevents relay chatter around the fill threshold.
+- Latched dry-run faults prevent the pump from oscillating on invalid input.
+- HAL callbacks allow the same controller logic to target STM32, ESP32, or AVR.
+- Host simulation validates firmware logic before lab hardware is available.
 
 ## Porting To Real Hardware
 
@@ -75,8 +71,8 @@ tests/
    `fw_sensor_frame_t`.
 4. Drive pump relay, valve, and buzzer from `fw_output_t`.
 
-More detail is in [docs/ARCHITECTURE.md](/mnt/d/cpp/tank-controller-firmware/docs/ARCHITECTURE.md).
+More detail is available in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## License
 
-MIT, see [LICENSE](/mnt/d/cpp/tank-controller-firmware/LICENSE).
+MIT, see [LICENSE](LICENSE).
