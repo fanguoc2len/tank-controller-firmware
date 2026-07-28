@@ -1,5 +1,7 @@
 # Tank Controller Firmware
 
+[![CI](https://github.com/fanguoc2len/tank-controller-firmware/actions/workflows/ci.yml/badge.svg)](https://github.com/fanguoc2len/tank-controller-firmware/actions/workflows/ci.yml)
+
 Embedded-style firmware project for an automatic water tank controller. The code
 is written in portable C, split into firmware modules, and runnable on a host
 PC without a development board.
