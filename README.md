@@ -25,6 +25,27 @@ The project demonstrates core practices used in embedded firmware:
 - Ring-buffer event log for debugging and traceability
 - Plant simulator that behaves like a real tank and inlet source
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    Sensors["Level sensor<br/>float switches<br/>source availability"] --> Filter["Moving-average filter"]
+    Commands["Auto / manual / acknowledge commands"] --> Controller["Controller state machine"]
+    Filter --> Safety["Safety validation"]
+    Safety --> Controller
+    Controller --> Outputs["Output model"]
+    Outputs --> HAL["HAL callbacks"]
+    HAL --> Actuators["Pump<br/>inlet valve<br/>buzzer"]
+    Controller --> Log["Ring-buffer event log"]
+    Plant["Host plant simulator"] --> Sensors
+    Actuators -. simulated feedback .-> Plant
+    Tests["Unit tests"] -.-> Controller
+    Tests -.-> Safety
+```
+
+The controller and safety logic are platform-independent. The HAL connects
+them either to the included plant simulator or to real target drivers.
+
 ## Build And Run
 
 ```bash
